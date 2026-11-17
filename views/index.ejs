@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodFinder | WEB700 Project Part 2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">🍲 FoodFinder</a>
+    <p class="tagline">Good food starts with a great idea.</p>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">WEB700 PROJECT PART 2 • GROUP 3</div>
+        <h1>FoodFinder Backend Portal</h1>
+        <p class="subtitle">Simranjeet Singh Gill &amp; Sinchana Girish • Node.js, Express &amp; EJS</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="/recipes" class="btn">Explore Recipes (<%= recipeCount %>)</a>
+        <a href="/search" class="btn btn-outline">Search Recipes</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Project Overview</h2>
+      <p style="margin-top:8px; color:#475569;">
+        FoodFinder continues our Part 1 recipe-discovery concept using a local Express backend serving <strong><%= recipeCount %></strong> structured recipe records
+        from <code>data/recipes.json</code> alongside summary metadata for <strong><%= interactionSummary.totalInteractions.toLocaleString() %></strong> user–recipe interaction records.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>EJS Template Pages &amp; JSON API Endpoints</h2>
+      <ul class="route-list">
+        <li>
+          <span><strong>EJS Recipe Collection:</strong> Visual recipe card gallery</span>
+          <a href="/recipes">GET /recipes &rarr;</a>
+        </li>
+        <li>
+          <span><strong>EJS Search Form:</strong> Filter by keyword &amp; category with validation</span>
+          <a href="/search">GET /search &rarr;</a>
+        </li>
+        <li>
+          <span><strong>All Recipes JSON:</strong> Full dataset array</span>
+          <a href="/api/recipes"><code>GET /api/recipes</code> &rarr;</a>
+        </li>
+        <li>
+          <span><strong>Single Recipe by ID:</strong> Dynamic parameter lookup</span>
+          <a href="/api/recipes/recipe-001"><code>GET /api/recipes/recipe-001</code> &rarr;</a>
+        </li>
+        <li>
+          <span><strong>Query String Search:</strong> Filter by keyword parameter</span>
+          <a href="/api/search?keyword=chicken"><code>GET /api/search?keyword=chicken</code> &rarr;</a>
+        </li>
+        <li>
+          <span><strong>Interactions Summary:</strong> Metadata for converted CSV datasets</span>
+          <a href="/api/interactions/summary"><code>GET /api/interactions/summary</code> &rarr;</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

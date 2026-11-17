@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Recipes | FoodFinder</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">🍲 FoodFinder</a>
+    <p class="tagline">Good food starts with a great idea.</p>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">RECIPE SEARCH &amp; FILTER</div>
+        <h1>Search Recipes</h1>
+        <p class="subtitle">Find dishes by name, ingredient, cuisine, or category</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="/" class="btn btn-outline">Home</a>
+        <a href="/recipes" class="btn btn-outline">Explore Recipes</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <form action="/search" method="POST" class="search-form">
+        <input type="text" name="keyword" placeholder="Enter keyword (e.g., Chicken, Pasta, Garlic)..." value="<%= keyword %>">
+        <select name="category">
+          <option value="All" <%= category === 'All' ? 'selected' : '' %>>All Categories</option>
+          <option value="Pasta" <%= category === 'Pasta' ? 'selected' : '' %>>Pasta</option>
+          <option value="Chicken" <%= category === 'Chicken' ? 'selected' : '' %>>Chicken</option>
+          <option value="Vegetarian" <%= category === 'Vegetarian' ? 'selected' : '' %>>Vegetarian</option>
+          <option value="Salad" <%= category === 'Salad' ? 'selected' : '' %>>Salad</option>
+          <option value="Seafood" <%= category === 'Seafood' ? 'selected' : '' %>>Seafood</option>
+          <option value="Beef" <%= category === 'Beef' ? 'selected' : '' %>>Beef</option>
+          <option value="Soup" <%= category === 'Soup' ? 'selected' : '' %>>Soup</option>
+          <option value="Breakfast" <%= category === 'Breakfast' ? 'selected' : '' %>>Breakfast</option>
+          <option value="Dessert" <%= category === 'Dessert' ? 'selected' : '' %>>Dessert</option>
+          <option value="Mexican" <%= category === 'Mexican' ? 'selected' : '' %>>Mexican</option>
+          <option value="Pizza" <%= category === 'Pizza' ? 'selected' : '' %>>Pizza</option>
+        </select>
+        <button type="submit" class="btn">Search</button>
+      </form>
+
+      <% if (error) { %>
+        <div class="alert-error"><%= error %></div>
+      <% } %>
+
+      <% if (message) { %>
+        <div class="alert-info"><%= message %></div>
+      <% } %>
+    </div>
+
+    <% if (results && results.length > 0) { %>
+      <div class="recipe-grid">
+        <% results.forEach(recipe => { %>
+          <article class="recipe-card">
+            <div class="card-img-wrap">
+              <img
+                src="<%= recipe.imageUrl %>"
+                alt="<%= recipe.name %>"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg';"
+              >
+            </div>
+            <div class="card-body">
+              <div class="badges">
+                <span class="badge"><%= recipe.category %></span>
+                <span class="badge badge-gray"><%= recipe.cuisine %></span>
+              </div>
+              <h2 class="card-title"><%= recipe.name %></h2>
+              <p class="card-meta">
+                <%= recipe.prepTimeMinutes %> min prep &bull; <%= recipe.cookTimeMinutes %> min cook &bull; <%= recipe.difficulty %>
+              </p>
+              <p class="card-ing">
+                <strong>Ingredients:</strong> <%= (recipe.ingredients || []).join(', ') %>
+              </p>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

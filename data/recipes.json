@@ -1,0 +1,899 @@
+[
+  {
+    "id": "recipe-001",
+    "name": "Classic Creamy Tomato Basil Pasta",
+    "category": "Pasta",
+    "cuisine": "Italian",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1621996346565-e3d5d6281729?w=600",
+    "nutrition": {
+      "calories": 480,
+      "protein": "14g",
+      "carbs": "68g"
+    },
+    "ingredients": [
+      "250g Penne pasta",
+      "2 cups Crushed tomatoes",
+      "3 cloves Garlic",
+      "1/2 cup Heavy cream",
+      "Fresh basil",
+      "Parmesan cheese"
+    ],
+    "instructions": "Boil penne until al dente. Simmer garlic and crushed tomatoes for 10 mins, stir in cream and basil, and toss with pasta.",
+    "tags": [
+      "pasta",
+      "vegetarian",
+      "italian",
+      "quick"
+    ]
+  },
+  {
+    "id": "recipe-002",
+    "name": "Chicken Tikka Masala",
+    "category": "Chicken",
+    "cuisine": "Indian",
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 35,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600",
+    "nutrition": {
+      "calories": 610,
+      "protein": "38g",
+      "carbs": "18g"
+    },
+    "ingredients": [
+      "500g Chicken breast",
+      "1 cup Plain yogurt",
+      "1 cup Tomato puree",
+      "1/2 cup Heavy cream",
+      "Garam masala",
+      "Ginger-garlic paste"
+    ],
+    "instructions": "Marinate chicken in spiced yogurt. Grill until charred, then simmer in creamy tomato masala sauce.",
+    "tags": [
+      "chicken",
+      "indian",
+      "curry",
+      "spicy"
+    ]
+  },
+  {
+    "id": "recipe-003",
+    "name": "Vegetable Fried Rice",
+    "category": "Vegetarian",
+    "cuisine": "Chinese",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600",
+    "nutrition": {
+      "calories": 380,
+      "protein": "10g",
+      "carbs": "62g"
+    },
+    "ingredients": [
+      "3 cups Cooked rice",
+      "1 cup Diced carrots",
+      "1 cup Green peas",
+      "2 Eggs",
+      "3 tbsp Soy sauce",
+      "Sesame oil",
+      "Green onions"
+    ],
+    "instructions": "Scramble eggs in a hot wok, stir-fry carrots and peas, add cold cooked rice and soy sauce, and toss over high heat.",
+    "tags": [
+      "vegetarian",
+      "chinese",
+      "rice",
+      "quick"
+    ]
+  },
+  {
+    "id": "recipe-004",
+    "name": "Greek Salad",
+    "category": "Salad",
+    "cuisine": "Greek",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600",
+    "nutrition": {
+      "calories": 290,
+      "protein": "8g",
+      "carbs": "16g"
+    },
+    "ingredients": [
+      "1 Cucumber",
+      "2 cups Cherry tomatoes",
+      "1/2 Red onion",
+      "1/2 cup Kalamata olives",
+      "150g Feta cheese",
+      "Olive oil",
+      "Dried oregano"
+    ],
+    "instructions": "Chop cucumber, tomatoes, and red onion. Toss with olives, feta blocks, extra virgin olive oil, and oregano.",
+    "tags": [
+      "salad",
+      "greek",
+      "healthy",
+      "no-cook"
+    ]
+  },
+  {
+    "id": "recipe-005",
+    "name": "Garlic Butter Grilled Salmon",
+    "category": "Seafood",
+    "cuisine": "American",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 12,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600",
+    "nutrition": {
+      "calories": 450,
+      "protein": "42g",
+      "carbs": "4g"
+    },
+    "ingredients": [
+      "2 Salmon fillets",
+      "3 tbsp Melted butter",
+      "2 cloves Minced garlic",
+      "1 tbsp Lemon juice",
+      "Fresh dill"
+    ],
+    "instructions": "Brush salmon fillets with garlic lemon butter. Grill or pan-sear for 4-5 minutes per side until flaky.",
+    "tags": [
+      "seafood",
+      "salmon",
+      "healthy",
+      "keto"
+    ]
+  },
+  {
+    "id": "recipe-006",
+    "name": "Street-Style Chicken Tacos",
+    "category": "Mexican",
+    "cuisine": "Mexican",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600",
+    "nutrition": {
+      "calories": 410,
+      "protein": "29g",
+      "carbs": "36g"
+    },
+    "ingredients": [
+      "6 Corn tortillas",
+      "300g Shredded chicken",
+      "1/2 cup Diced white onion",
+      "Fresh cilantro",
+      "Lime wedges",
+      "Salsa verde"
+    ],
+    "instructions": "Warm tortillas, fill with seasoned chicken, top with diced onions, cilantro, and salsa verde. Serve with fresh lime.",
+    "tags": [
+      "mexican",
+      "tacos",
+      "chicken",
+      "street-food"
+    ]
+  },
+  {
+    "id": "recipe-007",
+    "name": "Classic Tiramisu Dessert Cup",
+    "category": "Dessert",
+    "cuisine": "Italian",
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 0,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600",
+    "nutrition": {
+      "calories": 520,
+      "protein": "9g",
+      "carbs": "54g"
+    },
+    "ingredients": [
+      "12 Ladyfinger biscuits",
+      "250g Mascarpone cheese",
+      "1 cup Brewed espresso",
+      "2 tbsp Cocoa powder",
+      "3 tbsp Sugar"
+    ],
+    "instructions": "Dip ladyfingers in cooled espresso, layer with sweetened whipped mascarpone cream, chill for 4 hours, and dust with cocoa.",
+    "tags": [
+      "dessert",
+      "italian",
+      "coffee",
+      "sweet"
+    ]
+  },
+  {
+    "id": "recipe-008",
+    "name": "Margherita Wood-Fired Pizza",
+    "category": "Pizza",
+    "cuisine": "Italian",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 12,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600",
+    "nutrition": {
+      "calories": 650,
+      "protein": "24g",
+      "carbs": "78g"
+    },
+    "ingredients": [
+      "1 Pizza dough ball",
+      "1/2 cup San Marzano tomato sauce",
+      "200g Fresh mozzarella",
+      "Fresh basil leaves",
+      "Olive oil"
+    ],
+    "instructions": "Stretch dough, spread tomato sauce, top with sliced mozzarella, bake at 475F for 10-12 minutes, and garnish with basil.",
+    "tags": [
+      "pizza",
+      "italian",
+      "vegetarian",
+      "cheese"
+    ]
+  },
+  {
+    "id": "recipe-009",
+    "name": "Beef Bulgogi Rice Bowl",
+    "category": "Beef",
+    "cuisine": "Korean",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600",
+    "nutrition": {
+      "calories": 580,
+      "protein": "36g",
+      "carbs": "58g"
+    },
+    "ingredients": [
+      "400g Thinly sliced ribeye",
+      "3 tbsp Soy sauce",
+      "1 tbsp Brown sugar",
+      "1 tbsp Sesame oil",
+      "Steamed jasmine rice",
+      "Toasted sesame seeds"
+    ],
+    "instructions": "Marinate sliced beef in soy, sugar, garlic, and sesame oil. Sear quickly in a hot skillet and serve over steamed rice.",
+    "tags": [
+      "beef",
+      "korean",
+      "bowl",
+      "savory"
+    ]
+  },
+  {
+    "id": "recipe-010",
+    "name": "Avocado Poached Egg Toast",
+    "category": "Breakfast",
+    "cuisine": "Cafe",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 5,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1525351484163-7529414342d8?w=600",
+    "nutrition": {
+      "calories": 360,
+      "protein": "16g",
+      "carbs": "32g"
+    },
+    "ingredients": [
+      "2 slices Sourdough bread",
+      "1 Ripe avocado",
+      "2 Large eggs",
+      "Red pepper flakes",
+      "Lemon juice",
+      "Sea salt"
+    ],
+    "instructions": "Toast sourdough, mash avocado with lemon juice and salt, spread on toast, and top with freshly poached eggs.",
+    "tags": [
+      "breakfast",
+      "healthy",
+      "avocado",
+      "quick"
+    ]
+  },
+  {
+    "id": "recipe-011",
+    "name": "Thai Green Curry with Tofu",
+    "category": "Vegetarian",
+    "cuisine": "Thai",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600",
+    "nutrition": {
+      "calories": 440,
+      "protein": "18g",
+      "carbs": "28g"
+    },
+    "ingredients": [
+      "300g Firm tofu",
+      "1 can Coconut milk",
+      "2 tbsp Green curry paste",
+      "1 cup Bamboo shoots",
+      "Thai basil",
+      "Bell peppers"
+    ],
+    "instructions": "Saute green curry paste, pour in coconut milk, add cubed tofu and vegetables, and simmer until tender.",
+    "tags": [
+      "thai",
+      "curry",
+      "vegan",
+      "spicy"
+    ]
+  },
+  {
+    "id": "recipe-012",
+    "name": "Classic Smash Cheeseburger",
+    "category": "Beef",
+    "cuisine": "American",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 10,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
+    "nutrition": {
+      "calories": 690,
+      "protein": "39g",
+      "carbs": "42g"
+    },
+    "ingredients": [
+      "250g Ground chuck beef",
+      "2 Brioche buns",
+      "2 slices Cheddar cheese",
+      "Pickles",
+      "Burger sauce",
+      "Lettuce"
+    ],
+    "instructions": "Smash beef balls onto a screaming hot cast-iron griddle, flip, melt cheddar on top, and serve on toasted brioche buns.",
+    "tags": [
+      "burger",
+      "beef",
+      "american",
+      "comfort"
+    ]
+  },
+  {
+    "id": "recipe-013",
+    "name": "Creamy Mushroom Risotto",
+    "category": "Vegetarian",
+    "cuisine": "Italian",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "difficulty": "Hard",
+    "imageUrl": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600",
+    "nutrition": {
+      "calories": 510,
+      "protein": "13g",
+      "carbs": "74g"
+    },
+    "ingredients": [
+      "1.5 cups Arborio rice",
+      "250g Cremini mushrooms",
+      "4 cups Warm vegetable broth",
+      "1/2 cup Parmesan",
+      "2 tbsp Butter",
+      "Shallots"
+    ],
+    "instructions": "Saute mushrooms and shallots, toast arborio rice, and gradually ladle in warm broth while stirring until creamy.",
+    "tags": [
+      "italian",
+      "risotto",
+      "vegetarian",
+      "mushroom"
+    ]
+  },
+  {
+    "id": "recipe-014",
+    "name": "Shrimp Pad Thai",
+    "category": "Seafood",
+    "cuisine": "Thai",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600",
+    "nutrition": {
+      "calories": 540,
+      "protein": "28g",
+      "carbs": "66g"
+    },
+    "ingredients": [
+      "200g Flat rice noodles",
+      "250g Shrimp",
+      "2 Eggs",
+      "1 cup Bean sprouts",
+      "Tamarind sauce",
+      "Crushed peanuts",
+      "Lime"
+    ],
+    "instructions": "Soak rice noodles, stir-fry shrimp and eggs, toss in noodles and tamarind sauce, and garnish with peanuts and bean sprouts.",
+    "tags": [
+      "thai",
+      "noodles",
+      "seafood",
+      "shrimp"
+    ]
+  },
+  {
+    "id": "recipe-015",
+    "name": "Blueberry Buttermilk Pancakes",
+    "category": "Breakfast",
+    "cuisine": "American",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600",
+    "nutrition": {
+      "calories": 430,
+      "protein": "11g",
+      "carbs": "68g"
+    },
+    "ingredients": [
+      "1.5 cups All-purpose flour",
+      "1.25 cups Buttermilk",
+      "1 Egg",
+      "1 cup Fresh blueberries",
+      "2 tbsp Melted butter",
+      "Maple syrup"
+    ],
+    "instructions": "Whisk wet and dry ingredients, fold in blueberries, cook ladles of batter on a buttered griddle until golden.",
+    "tags": [
+      "breakfast",
+      "pancakes",
+      "sweet",
+      "berries"
+    ]
+  },
+  {
+    "id": "recipe-016",
+    "name": "Mediterranean Falafel Wrap",
+    "category": "Vegetarian",
+    "cuisine": "Middle Eastern",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 15,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600",
+    "nutrition": {
+      "calories": 470,
+      "protein": "17g",
+      "carbs": "59g"
+    },
+    "ingredients": [
+      "2 Warm pita breads",
+      "6 Crispy falafels",
+      "3 tbsp Hummus",
+      "Tahini sauce",
+      "Diced tomatoes",
+      "Pickled turnips"
+    ],
+    "instructions": "Spread hummus onto warm pita, layer crispy falafel balls, tomatoes, and pickles, and drizzle generously with tahini.",
+    "tags": [
+      "vegan",
+      "wrap",
+      "falafel",
+      "lunch"
+    ]
+  },
+  {
+    "id": "recipe-017",
+    "name": "Garlic Parmesan Chicken Wings",
+    "category": "Chicken",
+    "cuisine": "American",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=600",
+    "nutrition": {
+      "calories": 640,
+      "protein": "44g",
+      "carbs": "8g"
+    },
+    "ingredients": [
+      "1 kg Chicken wings",
+      "4 tbsp Melted butter",
+      "1/2 cup Grated Parmesan",
+      "3 cloves Garlic",
+      "Parsley",
+      "Baking powder"
+    ],
+    "instructions": "Bake seasoned wings until crisp, then toss in warm garlic butter, grated Parmesan, and chopped fresh parsley.",
+    "tags": [
+      "chicken",
+      "wings",
+      "appetizer",
+      "savory"
+    ]
+  },
+  {
+    "id": "recipe-018",
+    "name": "Japanese Miso Ramen Bowl",
+    "category": "Soup",
+    "cuisine": "Japanese",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 25,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600",
+    "nutrition": {
+      "calories": 560,
+      "protein": "26g",
+      "carbs": "64g"
+    },
+    "ingredients": [
+      "2 packs Ramen noodles",
+      "3 tbsp White miso paste",
+      "4 cups Chicken or dashi broth",
+      "2 Soft-boiled eggs",
+      "Sweet corn",
+      "Nori sheets"
+    ],
+    "instructions": "Simmer broth with miso paste and garlic, pour over cooked ramen noodles, and top with jammy eggs, corn, and nori.",
+    "tags": [
+      "japanese",
+      "ramen",
+      "soup",
+      "noodles"
+    ]
+  },
+  {
+    "id": "recipe-019",
+    "name": "Molten Chocolate Lava Cake",
+    "category": "Dessert",
+    "cuisine": "French",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 12,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=600",
+    "nutrition": {
+      "calories": 590,
+      "protein": "8g",
+      "carbs": "61g"
+    },
+    "ingredients": [
+      "150g Dark chocolate",
+      "100g Unsalted butter",
+      "2 Eggs",
+      "2 Egg yolks",
+      "1/4 cup Sugar",
+      "2 tbsp Flour"
+    ],
+    "instructions": "Melt dark chocolate and butter, whisk in eggs and sugar, fold in flour, and bake in ramekins for 12 minutes for a gooey center.",
+    "tags": [
+      "dessert",
+      "chocolate",
+      "french",
+      "baking"
+    ]
+  },
+  {
+    "id": "recipe-020",
+    "name": "Caprese Burrata Salad",
+    "category": "Salad",
+    "cuisine": "Italian",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?w=600",
+    "nutrition": {
+      "calories": 350,
+      "protein": "15g",
+      "carbs": "12g"
+    },
+    "ingredients": [
+      "1 ball Fresh burrata",
+      "3 Heirloom tomatoes",
+      "Fresh basil leaves",
+      "2 tbsp Balsamic glaze",
+      "Extra virgin olive oil",
+      "Flaky salt"
+    ],
+    "instructions": "Arrange sliced heirloom tomatoes on a platter, place creamy burrata in the center, and drizzle with olive oil and balsamic glaze.",
+    "tags": [
+      "salad",
+      "italian",
+      "cheese",
+      "summer"
+    ]
+  },
+  {
+    "id": "recipe-021",
+    "name": "Chicken Caesar Wrap",
+    "category": "Chicken",
+    "cuisine": "American",
+    "prepTimeMinutes": 12,
+    "cookTimeMinutes": 10,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600",
+    "nutrition": {
+      "calories": 490,
+      "protein": "34g",
+      "carbs": "38g"
+    },
+    "ingredients": [
+      "2 Large flour tortillas",
+      "250g Grilled chicken strips",
+      "2 cups Romaine lettuce",
+      "1/3 cup Caesar dressing",
+      "Shaved Parmesan",
+      "Croutons"
+    ],
+    "instructions": "Toss chopped romaine, grilled chicken, Parmesan, and crushed croutons in Caesar dressing, then roll tightly in warm tortillas.",
+    "tags": [
+      "chicken",
+      "lunch",
+      "wrap",
+      "quick"
+    ]
+  },
+  {
+    "id": "recipe-022",
+    "name": "Paneer Tikka Skewers",
+    "category": "Vegetarian",
+    "cuisine": "Indian",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600",
+    "nutrition": {
+      "calories": 420,
+      "protein": "22g",
+      "carbs": "14g"
+    },
+    "ingredients": [
+      "300g Cubed paneer",
+      "1/2 cup Thick yogurt",
+      "1 Bell pepper",
+      "1 Red onion",
+      "Tandoori masala",
+      "Mint chutney"
+    ],
+    "instructions": "Marinate paneer cubes and veggies in spiced yogurt, thread onto skewers, and roast until golden at the edges.",
+    "tags": [
+      "indian",
+      "vegetarian",
+      "paneer",
+      "grilled"
+    ]
+  },
+  {
+    "id": "recipe-023",
+    "name": "Spaghetti Aglio e Olio",
+    "category": "Pasta",
+    "cuisine": "Italian",
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600",
+    "nutrition": {
+      "calories": 460,
+      "protein": "12g",
+      "carbs": "66g"
+    },
+    "ingredients": [
+      "250g Spaghetti",
+      "5 cloves Thinly sliced garlic",
+      "1/3 cup Extra virgin olive oil",
+      "1 tsp Red chili flakes",
+      "Fresh parsley"
+    ],
+    "instructions": "Gently toast sliced garlic and chili flakes in olive oil, then toss with al dente spaghetti, pasta water, and chopped parsley.",
+    "tags": [
+      "pasta",
+      "vegan",
+      "italian",
+      "budget"
+    ]
+  },
+  {
+    "id": "recipe-024",
+    "name": "Crispy Fish and Chips",
+    "category": "Seafood",
+    "cuisine": "British",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 20,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1579208575657-c595a05383b7?w=600",
+    "nutrition": {
+      "calories": 720,
+      "protein": "36g",
+      "carbs": "76g"
+    },
+    "ingredients": [
+      "2 Cod fillets",
+      "3 Russet potatoes",
+      "1 cup Flour",
+      "1 cup Sparkling water",
+      "Tartar sauce",
+      "Lemon wedges"
+    ],
+    "instructions": "Bake or fry thick-cut potato wedges, dip cod fillets into crispy batter, fry until golden brown, and serve with tartar sauce.",
+    "tags": [
+      "seafood",
+      "british",
+      "fish",
+      "comfort"
+    ]
+  },
+  {
+    "id": "recipe-025",
+    "name": "Roasted Butternut Squash Soup",
+    "category": "Soup",
+    "cuisine": "American",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=600",
+    "nutrition": {
+      "calories": 270,
+      "protein": "5g",
+      "carbs": "42g"
+    },
+    "ingredients": [
+      "1 Butternut squash",
+      "3 cups Vegetable broth",
+      "1 Yellow onion",
+      "2 cloves Garlic",
+      "1/4 tsp Nutmeg",
+      "Pumpkin seeds"
+    ],
+    "instructions": "Roast cubed squash and onions until caramelized, then blend smooth with warm vegetable broth and a pinch of nutmeg.",
+    "tags": [
+      "soup",
+      "vegan",
+      "autumn",
+      "healthy"
+    ]
+  },
+  {
+    "id": "recipe-026",
+    "name": "Teriyaki Chicken Rice Bowl",
+    "category": "Chicken",
+    "cuisine": "Japanese",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 15,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600",
+    "nutrition": {
+      "calories": 530,
+      "protein": "35g",
+      "carbs": "64g"
+    },
+    "ingredients": [
+      "400g Chicken thighs",
+      "1/4 cup Soy sauce",
+      "2 tbsp Honey",
+      "1 tbsp Mirin",
+      "Steamed rice",
+      "Steamed broccoli"
+    ],
+    "instructions": "Pan-sear chicken thighs, glaze with simmering soy-honey teriyaki sauce, slice, and serve over rice with broccoli.",
+    "tags": [
+      "chicken",
+      "japanese",
+      "bowl",
+      "dinner"
+    ]
+  },
+  {
+    "id": "recipe-027",
+    "name": "Quinoa Black Bean Fiesta Bowl",
+    "category": "Vegetarian",
+    "cuisine": "Mexican",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 15,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+    "nutrition": {
+      "calories": 440,
+      "protein": "16g",
+      "carbs": "65g"
+    },
+    "ingredients": [
+      "1 cup Cooked quinoa",
+      "1 cup Black beans",
+      "1/2 cup Sweet corn",
+      "1 Diced avocado",
+      "Cilantro lime dressing"
+    ],
+    "instructions": "Layer fluffy quinoa with seasoned black beans, roasted corn, fresh avocado slices, and zesty cilantro lime dressing.",
+    "tags": [
+      "vegan",
+      "bowl",
+      "healthy",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "recipe-028",
+    "name": "Classic French Onion Soup",
+    "category": "Soup",
+    "cuisine": "French",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600",
+    "nutrition": {
+      "calories": 430,
+      "protein": "18g",
+      "carbs": "46g"
+    },
+    "ingredients": [
+      "4 Large yellow onions",
+      "4 cups Beef broth",
+      "2 tbsp Butter",
+      "Fresh thyme",
+      "4 Baguette slices",
+      "1 cup Gruyere cheese"
+    ],
+    "instructions": "Slowly caramelize sliced onions in butter, simmer with beef broth and thyme, top with toasted baguette and broiled Gruyere.",
+    "tags": [
+      "soup",
+      "french",
+      "cheese",
+      "comfort"
+    ]
+  },
+  {
+    "id": "recipe-029",
+    "name": "Strawberry Cheesecake Parfait",
+    "category": "Dessert",
+    "cuisine": "American",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "difficulty": "Easy",
+    "imageUrl": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600",
+    "nutrition": {
+      "calories": 410,
+      "protein": "7g",
+      "carbs": "48g"
+    },
+    "ingredients": [
+      "200g Cream cheese",
+      "1/2 cup Whipped cream",
+      "1 cup Sliced strawberries",
+      "1/2 cup Crushed graham crackers",
+      "2 tbsp Sugar"
+    ],
+    "instructions": "Beat cream cheese with sugar and whipped cream, then layer in glasses with graham cracker crumbs and fresh strawberries.",
+    "tags": [
+      "dessert",
+      "no-bake",
+      "strawberry",
+      "sweet"
+    ]
+  },
+  {
+    "id": "recipe-030",
+    "name": "Lemon Herb Roast Chicken",
+    "category": "Chicken",
+    "cuisine": "Mediterranean",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 50,
+    "difficulty": "Medium",
+    "imageUrl": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=600",
+    "nutrition": {
+      "calories": 550,
+      "protein": "46g",
+      "carbs": "12g"
+    },
+    "ingredients": [
+      "4 Bone-in chicken quarters",
+      "1 Lemon",
+      "4 cloves Garlic",
+      "Fresh rosemary",
+      "Olive oil",
+      "Baby potatoes"
+    ],
+    "instructions": "Toss chicken and baby potatoes with olive oil, lemon slices, garlic, and rosemary, then roast at 425F until golden.",
+    "tags": [
+      "chicken",
+      "roast",
+      "mediterranean",
+      "dinner"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "totalInteractions": 705924,
+  "datasets": [
+    {
+      "file": "data/interactions_train.json",
+      "records": 698901
+    },
+    {
+      "file": "data/interactions_validation.json",
+      "records": 7023
+    }
+  ],
+  "fields": [
+    "user_id",
+    "recipe_id",
+    "date",
+    "rating",
+    "u",
+    "i"
+  ],
+  "note": "Preserved interaction datasets for future recommendation modeling."
+}

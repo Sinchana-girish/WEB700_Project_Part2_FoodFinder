@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | FoodFinder</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">🍲 FoodFinder</a>
+    <p class="tagline">Good food starts with a great idea.</p>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">THE RECIPE COLLECTION</div>
+        <h1>Explore Recipes</h1>
+        <p class="subtitle"><%= recipes.length %> recipes in our local dataset</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="/" class="btn btn-outline">Home</a>
+        <a href="/search" class="btn">Search recipes</a>
+      </div>
+    </div>
+
+    <div class="recipe-grid">
+      <% recipes.forEach(recipe => { %>
+        <article class="recipe-card">
+          <div class="card-img-wrap">
+            <img
+              src="<%= recipe.imageUrl %>"
+              alt="<%= recipe.name %>"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg';"
+            >
+          </div>
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge"><%= recipe.category %></span>
+              <span class="badge badge-gray"><%= recipe.cuisine %></span>
+            </div>
+            <h2 class="card-title"><%= recipe.name %></h2>
+            <p class="card-meta">
+              <%= recipe.prepTimeMinutes %> min prep &bull; <%= recipe.cookTimeMinutes %> min cook &bull; <%= recipe.difficulty %>
+            </p>
+            <p class="card-ing">
+              <%= (recipe.ingredients || []).slice(0, 3).join(', ').toLowerCase() %> and more...
+            </p>
+            <button class="btn card-btn" onclick="openRecipeModal('<%= recipe.id %>')">
+              View Recipe &amp; Nutrition
+            </button>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+
+  <!-- Recipe, Nutrition Facts & YouTube Video Modal -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeRecipeModal()">&times;</span>
+      <div id="modalBody">Loading recipe details...</div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('recipeModal');
+    const modalBody = document.getElementById('modalBody');
+
+    async function openRecipeModal(recipeId) {
+      modal.style.display = 'block';
+      modalBody.innerHTML = '<p>Loading recipe, nutrition facts & video link from Express API...</p>';
+      try {
+        const res = await fetch(`/api/recipes/${encodeURIComponent(recipeId)}`);
+        const r = await res.json();
+
+        const cal = r.nutrition?.calories || 400;
+        const protein = r.nutrition?.protein || '15g';
+        const carbs = r.nutrition?.carbs || '45g';
+        const totalFat = r.nutrition?.fat || Math.round(cal * 0.03) + 'g';
+        const sodium = r.nutrition?.sodium || Math.round(cal * 0.85) + 'mg';
+
+        // Use explicit youtubeUrl if in recipes.json, otherwise search YouTube for the recipe tutorial
+        const youtubeLink = r.youtubeUrl
+          ? r.youtubeUrl
+          : `https://www.youtube.com/results?search_query=${encodeURIComponent(r.name + ' recipe tutorial')}`;
+
+        modalBody.innerHTML = `
+          <div class="badges">
+            <span class="badge">${r.category}</span>
+            <span class="badge badge-gray">${r.cuisine}</span>
+            <span class="badge badge-gray">${r.difficulty}</span>
+          </div>
+          <h2 style="margin-top:6px; color:#0f172a;">${r.name}</h2>
+          <p class="card-meta">Prep: ${r.prepTimeMinutes} mins | Cook: ${r.cookTimeMinutes} mins</p>
+          <img src="${r.imageUrl}" alt="${r.name}" class="modal-img">
+
+          <div class="modal-grid">
+            <div>
+              <h3 style="color:#1d4ed8; margin-bottom:8px;">Ingredients</h3>
+              <ul style="margin-left:20px; margin-bottom:16px; color:#334155;">
+                ${(r.ingredients || []).map(ing => `<li>${ing}</li>`).join('')}
+              </ul>
+
+              <h3 style="color:#1d4ed8; margin-bottom:8px;">Instructions</h3>
+              <p style="color:#334155; line-height:1.6; margin-bottom:18px;">${r.instructions}</p>
+
+              <a
+                href="${youtubeLink}"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display:inline-flex; align-items:center; gap:8px; background-color:#dc2626; color:#ffffff; font-weight:700; font-size:14px; padding:10px 18px; border-radius:8px; text-decoration:none;"
+              >
+                &#9654; Watch Video Tutorial on YouTube
+              </a>
+            </div>
+
+            <div class="nutrition-box">
+              <div class="nutrition-title">Nutrition Facts</div>
+              <div class="nutrition-sub">Serving size 1 bowl/plate</div>
+              <div class="nutrition-cal-row">
+                <span>Calories</span>
+                <span>${cal}</span>
+              </div>
+              <div class="nutrition-row"><strong>Total Fat</strong><span>${totalFat}</span></div>
+              <div class="nutrition-row"><strong>Sodium</strong><span>${sodium}</span></div>
+              <div class="nutrition-row"><strong>Total Carbohydrate</strong><span>${carbs}</span></div>
+              <div class="nutrition-row" style="border-bottom:4px solid #000;"><strong>Protein</strong><span>${protein}</span></div>
+              <div class="nutrition-footer">* Percent Daily Values are based on a 2,000 calorie diet.</div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        modalBody.innerHTML = '<p style="color:#b91c1c;">Failed to load recipe details.</p>';
+      }
+    }
+
+    function closeRecipeModal() {
+      modal.style.display = 'none';
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) closeRecipeModal();
+    });
+  </script>
+</body>
+</html>
