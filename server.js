@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
+const { Op } = require('sequelize');
 const sequelize = require('./config/database');
 const Recipe = require('./models/Recipe');
 
@@ -14,6 +15,14 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+function parseListField(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === 'string' && val.trim()) {
+    return val.split(',').map(s => s.trim()).filter(Boolean);
+  }
+  return [];
+}
 
 function matchesKeyword(recipe, keyword) {
   const searchable = [
@@ -42,7 +51,7 @@ app.get('/', async (req, res) => {
   }
 });
 
-// 2. JSON API: All Recipes
+// 2. JSON API: Read All Recipes (Sequelize findAll)
 app.get(['/api/recipes', '/api/items'], async (req, res) => {
   try {
     const recipes = await Recipe.findAll({ order: [['id', 'ASC']] });
@@ -52,38 +61,55 @@ app.get(['/api/recipes', '/api/items'], async (req, res) => {
   }
 });
 
-// 3. JSON API: Create New Recipe (Phase 1 POST Verification)
-app.post(['/api/recipes', '/api/items'], async (req, res) => {
+// 3. JSON API & Form: Create New Recipe (Sequelize create)
+app.post(['/api/recipes', '/api/items', '/recipes'], async (req, res) => {
   try {
-    const { name, category, cuisine, prepTimeMinutes, cookTimeMinutes, difficulty, imageUrl, nutrition, ingredients, instructions, tags } = req.body;
-    if (!name || !category) {
+    const {
+      name,
+      category,
+      cuisine,
+      prepTimeMinutes,
+      cookTimeMinutes,
+      difficulty,
+      imageUrl,
+      nutrition,
+      ingredients,
+      instructions,
+      tags
+    } = req.body;
+
+    if (!name || !String(name).trim() || !category || !String(category).trim()) {
       return res.status(400).json({ message: 'Fields "name" and "category" are required.' });
     }
+
     const count = await Recipe.count();
     const newId = req.body.id || `recipe-${String(count + 1).padStart(3, '0')}`;
 
     const created = await Recipe.create({
       id: newId,
-      name,
-      category,
-      cuisine: cuisine || 'International',
-      prepTimeMinutes: prepTimeMinutes || 15,
-      cookTimeMinutes: cookTimeMinutes || 20,
-      difficulty: difficulty || 'Easy',
+      name: String(name).trim(),
+      category: String(category).trim(),
+      cuisine: cuisine ? String(cuisine).trim() : 'International',
+      prepTimeMinutes: Number(prepTimeMinutes) || 15,
+      cookTimeMinutes: Number(cookTimeMinutes) || 20,
+      difficulty: difficulty ? String(difficulty).trim() : 'Easy',
       imageUrl: imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600',
       nutrition: nutrition || { calories: 400, protein: '15g', carbs: '45g' },
-      ingredients: ingredients || [],
-      instructions: instructions || [],
-      tags: tags || []
+      ingredients: parseListField(ingredients),
+      instructions: parseListField(instructions),
+      tags: parseListField(tags)
     });
 
-    res.status(201).json(created);
+    if (req.path === '/recipes') {
+      return res.redirect('/recipes');
+    }
+    return res.status(201).json(created);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// 4. JSON API: Single Recipe by ID
+// 4. JSON API: Single Recipe by ID (Sequelize findByPk)
 app.get(['/api/recipes/:id', '/api/items/:id'], async (req, res) => {
   try {
     const recipe = await Recipe.findByPk(req.params.id);
@@ -96,7 +122,112 @@ app.get(['/api/recipes/:id', '/api/items/:id'], async (req, res) => {
   }
 });
 
-// 5. JSON API: Search Query
+// 5. Update Recipe Operation (Sequelize update)
+app.put(['/api/recipes/:id', '/api/items/:id'], async (req, res) => {
+  try {
+    const recipe = await Recipe.findByPk(req.params.id);
+    if (!recipe) {
+      return res.status(404).json({ message: `Recipe with ID '${req.params.id}' was not found.` });
+    }
+
+    const {
+      name,
+      category,
+      cuisine,
+      prepTimeMinutes,
+      cookTimeMinutes,
+      difficulty,
+      imageUrl,
+      nutrition,
+      ingredients,
+      instructions,
+      tags
+    } = req.body;
+
+    if (name !== undefined && !String(name).trim()) {
+      return res.status(400).json({ message: 'Field "name" cannot be empty.' });
+    }
+    if (category !== undefined && !String(category).trim()) {
+      return res.status(400).json({ message: 'Field "category" cannot be empty.' });
+    }
+
+    await Recipe.update(
+      {
+        name: name !== undefined ? String(name).trim() : recipe.name,
+        category: category !== undefined ? String(category).trim() : recipe.category,
+        cuisine: cuisine !== undefined ? String(cuisine).trim() : recipe.cuisine,
+        prepTimeMinutes: prepTimeMinutes !== undefined ? Number(prepTimeMinutes) : recipe.prepTimeMinutes,
+        cookTimeMinutes: cookTimeMinutes !== undefined ? Number(cookTimeMinutes) : recipe.cookTimeMinutes,
+        difficulty: difficulty !== undefined ? String(difficulty).trim() : recipe.difficulty,
+        imageUrl: imageUrl !== undefined ? imageUrl : recipe.imageUrl,
+        nutrition: nutrition !== undefined ? nutrition : recipe.nutrition,
+        ingredients: ingredients !== undefined ? parseListField(ingredients) : recipe.ingredients,
+        instructions: instructions !== undefined ? parseListField(instructions) : recipe.instructions,
+        tags: tags !== undefined ? parseListField(tags) : recipe.tags
+      },
+      { where: { id: req.params.id } }
+    );
+
+    const updated = await Recipe.findByPk(req.params.id);
+    return res.json(updated);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Form-compatible POST Update Route
+app.post('/recipes/:id/update', async (req, res) => {
+  try {
+    const recipe = await Recipe.findByPk(req.params.id);
+    if (!recipe) {
+      return res.status(404).send('<h1>404 - Recipe Not Found</h1><p><a href="/recipes">Back to Recipes</a></p>');
+    }
+    const { name, category, cuisine, difficulty } = req.body;
+    if (!name || !category) {
+      return res.status(400).send('<h3>Name and category are required.</h3>');
+    }
+    await Recipe.update(
+      {
+        name: String(name).trim(),
+        category: String(category).trim(),
+        cuisine: cuisine ? String(cuisine).trim() : recipe.cuisine,
+        difficulty: difficulty ? String(difficulty).trim() : recipe.difficulty
+      },
+      { where: { id: req.params.id } }
+    );
+    return res.redirect('/recipes');
+  } catch (err) {
+    res.status(500).send(`<h3>Error updating recipe:</h3><pre>${err.message}</pre>`);
+  }
+});
+
+// 6. Delete Recipe Operation (Sequelize destroy)
+app.delete(['/api/recipes/:id', '/api/items/:id'], async (req, res) => {
+  try {
+    const deletedCount = await Recipe.destroy({ where: { id: req.params.id } });
+    if (!deletedCount) {
+      return res.status(404).json({ message: `Recipe with ID '${req.params.id}' was not found.` });
+    }
+    return res.json({ message: `Recipe '${req.params.id}' deleted successfully.` });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Form-compatible POST Delete Route
+app.post('/recipes/:id/delete', async (req, res) => {
+  try {
+    const deletedCount = await Recipe.destroy({ where: { id: req.params.id } });
+    if (!deletedCount) {
+      return res.status(404).send('<h1>404 - Recipe Not Found</h1><p><a href="/recipes">Back to Recipes</a></p>');
+    }
+    return res.redirect('/recipes');
+  } catch (err) {
+    res.status(500).send(`<h3>Error deleting recipe:</h3><pre>${err.message}</pre>`);
+  }
+});
+
+// 7. JSON API: Search Query (Sequelize Op.iLike + JSONB matching)
 app.get('/api/search', async (req, res) => {
   try {
     const keyword = String(req.query.keyword || '').trim();
@@ -106,14 +237,31 @@ app.get('/api/search', async (req, res) => {
     if (keyword.length < 2) {
       return res.status(400).json({ message: 'Keyword must be at least 2 characters long.' });
     }
-    const recipes = await Recipe.findAll({ order: [['id', 'ASC']] });
-    res.json(recipes.filter(recipe => matchesKeyword(recipe, keyword)));
+
+    const pattern = `%${keyword}%`;
+    const sqlMatches = await Recipe.findAll({
+      where: {
+        [Op.or]: [
+          { name: { [Op.iLike]: pattern } },
+          { category: { [Op.iLike]: pattern } },
+          { cuisine: { [Op.iLike]: pattern } },
+          { difficulty: { [Op.iLike]: pattern } }
+        ]
+      },
+      order: [['id', 'ASC']]
+    });
+
+    const allRecipes = await Recipe.findAll({ order: [['id', 'ASC']] });
+    const mergedMap = new Map();
+    [...sqlMatches, ...allRecipes.filter(r => matchesKeyword(r, keyword))].forEach(r => mergedMap.set(r.id, r));
+
+    res.json([...mergedMap.values()]);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// 6. EJS Recipe Gallery
+// 8. EJS Recipe Gallery
 app.get(['/recipes', '/items'], async (req, res) => {
   try {
     const recipes = await Recipe.findAll({ order: [['id', 'ASC']] });
@@ -124,19 +272,25 @@ app.get(['/recipes', '/items'], async (req, res) => {
   }
 });
 
-// 7. EJS Search Form
-app.get('/search', (req, res) => {
-  res.render('search', {
-    keyword: '',
-    category: 'All',
-    categories: [],
-    results: null,
-    error: null,
-    message: null
-  });
+// 9. EJS Search Form
+app.get('/search', async (req, res) => {
+  try {
+    const recipes = await Recipe.findAll({ attributes: ['category'], order: [['category', 'ASC']] });
+    const categories = [...new Set(recipes.map(r => r.category))].sort();
+    res.render('search', {
+      keyword: '',
+      category: 'All',
+      categories,
+      results: null,
+      error: null,
+      message: null
+    });
+  } catch (err) {
+    res.status(500).send(`<h3>Error loading search page:</h3><pre>${err.message}</pre>`);
+  }
 });
 
-// 8. Process Search Form
+// 10. Process Search Form
 app.post('/search', async (req, res) => {
   try {
     const keyword = String(req.body.keyword || '').trim();
@@ -185,12 +339,12 @@ app.post('/search', async (req, res) => {
   }
 });
 
-// 9. 404 Handler
+// 11. 404 Handler
 app.use((req, res) => {
   res.status(404).send('<h1>404 - Page Not Found</h1><p><a href="/">Return Home</a></p>');
 });
 
-// 10. Sync Database & Start Server
+// 12. Sync Database & Start Server
 sequelize.sync()
   .then(() => {
     console.log('Connected to Neon PostgreSQL & synced models.');
