@@ -344,14 +344,30 @@ app.use((req, res) => {
   res.status(404).send('<h1>404 - Page Not Found</h1><p><a href="/">Return Home</a></p>');
 });
 
-// 12. Sync Database & Start Server
-sequelize.sync()
-  .then(() => {
+// 12. Sync Database & Start Server (Local + Vercel Serverless)
+let isSynced = false;
+async function ensureDbSynced() {
+  if (!isSynced) {
+    await sequelize.sync();
+    isSynced = true;
     console.log('Connected to Neon PostgreSQL & synced models.');
-    app.listen(PORT, () => {
-      console.log(`FoodFinder running at http://localhost:${PORT}`);
+  }
+}
+
+if (require.main === module) {
+  ensureDbSynced()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`FoodFinder running at http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Database connection failed:', err.message);
     });
-  })
-  .catch((err) => {
-    console.error('Database connection failed:', err.message);
+} else {
+  ensureDbSynced().catch((err) => {
+    console.error('Serverless DB sync failed:', err.message);
   });
+}
+
+module.exports = app;

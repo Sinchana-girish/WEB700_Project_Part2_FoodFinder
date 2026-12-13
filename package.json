@@ -3,6 +3,16 @@
   "version": "1.0.0",
   "description": "FoodFinder WEB700 Project Part 2 - Express backend and EJS views",
   "main": "server.js",
-  "scripts": { "start": "node server.js", "dev": "node server.js" },
-  "dependencies": { "ejs": "^3.1.10", "express": "^4.21.2" }
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8"
+  }
 }
